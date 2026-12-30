@@ -4,11 +4,11 @@
 
 @section('content')
 
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-            <h1 class="text-xl font-bold">Товары</h1>
+            <h1 class="text-xl font-bold">Артисты</h1>
         </div>
-        <a href="{{ route('artists.store') }}" class="btn btn-primary cursor-pointer p-1 rounded-xl">Новый пост</a>
+        <a href="{{ route('artists.create') }}" class="btn btn-primary cursor-pointer p-1 rounded-xl">Новый артист</a>
     </div>
     <form action="{{ route('artists.index') }}" method="GET" class="my-4 flex max-w-md items-center gap-2 ">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Поиск"
@@ -21,32 +21,19 @@
         @foreach ($artists as $artist)
             <article
                 class="group overflow-hidden rounded-2xl border border-white/10 bg-gray-900/40 p-5 shadow transition hover:-translate-y-1 hover:shadow-lg hover:shadow-fuchsia-500/10">
-                <a aria-label="Открыть" href="{{ route('artists.show', ['slug' => $artist->slug, 'id' => $artist->id]) }}"
-                    class="absolute inset-0 z-10"></a>
+                <a aria-label="Открыть" href="{{ route('artists.show', ['slug' => $artist->slug, 'id' => $artist->id]) }}">
+                    <div class="flex flex-col gap-3">
+                        @if ($artist->image)
+                            <div class="w-full">
+                                <img src="{{ asset('storage/' . $artist->image) }}" alt="{{ $artist->name }}">
+                            </div>
+                        @endif
 
-                <div class="flex flex-col gap-3">
-                    <div class="text-xs uppercase tracking-wide text-gray-400">
-                        {{ $artist->published_at?->format('d.m.Y')}}
+                        <h3 class="text-xl font-semibold leading-tight text-white">
+                            {{ $artist->name}}
+                        </h3>
                     </div>
-
-                    @if ($artist->image)
-                        <div class="w-full">
-                            <img src="{{ $artist->image_url }}" alt="{{ $artist->title }}" class="w-full rounded">
-                        </div>
-                    @endif
-
-                    <h3 class="text-xl font-semibold leading-tight text-white">
-                        {{ $artist->title }}
-                    </h3>
-
-                    <p class="text-gray-300">
-                        {{ $artist->excerpt }}
-                    </p>
-
-                    <div class="pt-2">
-                        
-                    </div>
-                </div>
+                </a>
             </article>
         @endforeach
     </div>

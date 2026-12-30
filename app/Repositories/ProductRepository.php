@@ -16,11 +16,11 @@ class ProductRepository implements ProductRepositoryInterface
 
     public function find(int $id): ?Product
     {
-        return Product::with(['products'])->find($id);
+        return Product::find($id);
     }
     public function findBySlugAndId(string $slug, int $id): ?Product
     {
-        return Product::with(['products'])->where('id', $id)->where('slug', $slug)->first();
+        return Product::with(['artist', 'category'])->where('id', $id)->where('slug', $slug)->first();
     }
 
     public function getPaginated(?array $data, int $perPage, ?bool $includeTrashed = false, ?bool $includeInactive = false): LengthAwarePaginator

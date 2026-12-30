@@ -12,12 +12,14 @@ class ProductController extends Controller
 {
     public function __construct(
         private ProductServiceInterface $productService
-    )
-    {}
+    ) {}
 
     public function index(Request $request): View
     {
-        $products = $this->productService->getPaginated($request->input('q'), 4);
+        $products = $this->productService->getPaginated(
+            $request->only(['q', 'id', 'sort', 'order']),
+            4,
+        );
         return view('products.index', compact('products'));
     }
 
@@ -25,6 +27,11 @@ class ProductController extends Controller
     {
         $product = $this->productService->getBySlugAndId($slug, $id);
         return view('products.show', compact('product'));
+    }
+
+    public function create(): View
+    {
+        return view('products.create');
     }
 
     public function store(StoreProductRequest $request): RedirectResponse

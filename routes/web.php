@@ -11,7 +11,8 @@ Route::get("/", [ProductController::class, "index"])->name('index');
 
 Route::as("products.")->group(function () {
     Route::get("/products", [ProductController::class, "index"])->name('index');
-    Route::post("/products", [ProductController::class, "store"])->name('store');
+    Route::post("/products", [ProductController::class, "store"])->name('store')->middleware('auth');
+    Route::get("/products/create", [ProductController::class, "create"])->name('create')->middleware('auth');
     Route::get("/product/{slug}-{id}", [ProductController::class, "show"])->where([
         'slug' => '[a-z0-9-]+',
         'id'   => '[0-9]+',
@@ -21,7 +22,8 @@ Route::as("products.")->group(function () {
 
 Route::as("artists.")->group(function () {
     Route::get("/artists", [ArtistController::class, "index"])->name('index');
-    Route::post("/artists", [ArtistController::class, "store"])->name('store');
+    Route::post("/artists", [ArtistController::class, "store"])->name('store')->middleware('auth');
+    Route::get("/artists/create", [ArtistController::class, "create"])->name('create')->middleware('auth');
     Route::get("/artist/{slug}-{id}", [ArtistController::class, "show"])->where([
         'slug' => '[a-z0-9-]+',
         'id'   => '[0-9]+',
@@ -31,8 +33,8 @@ Route::as("artists.")->group(function () {
 
 Route::as("categories.")->group(function () {
     Route::get("/categories", [CategoryController::class, "index"])->name('index');
-    Route::post('/categories', [CategoryController::class, 'store'])->name('store');
-    Route::get("/categories/create", [CategoryController::class, "create"])->name('create');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('store')->middleware('auth');
+    Route::get("/categories/create", [CategoryController::class, "create"])->name('create')->middleware('auth');
     
 });
 

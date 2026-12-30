@@ -8,7 +8,7 @@
         <div>
             <h1 class="text-xl font-bold">Товары</h1>
         </div>
-        <a href="{{ route('products.store') }}" class="btn btn-primary cursor-pointer p-1 rounded-xl">Новый товар</a>
+        <a href="{{ route('products.create') }}" class="btn btn-primary cursor-pointer p-1 rounded-xl">Новый товар</a>
     </div>
 
     <form action="{{ route('products.index') }}" method="GET" class="my-4 flex max-w-md items-center gap-2 ">
@@ -22,26 +22,24 @@
         @foreach ($products as $product)
             <article
                 class="group overflow-hidden rounded-2xl border border-white/10 bg-gray-900/40 p-5 shadow transition hover:-translate-y-1 hover:shadow-lg hover:shadow-fuchsia-500/10">
-                <a aria-label="Открыть" href="{{ route('products.show', ['slug' => $product->slug, 'id' => $product->id]) }}"
-                    class="absolute inset-0 z-10"></a>
+                <a aria-label="Открыть" href="{{ route('products.show', ['slug' => $product->slug, 'id' => $product->id]) }}">
+                    <div class="flex flex-col gap-3">
 
-                <div class="flex flex-col gap-3">
+                        @if ($product->image)
+                            <div class="w-full">
+                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->title }}">
+                            </div>
+                        @endif
 
-                    @if ($product->image)
-                        <div class="w-full">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->title }}" class="w-full rounded">
-                        </div>
-                    @endif
+                        <h3 class="text-2xl font-semibold leading-tight text-white">
+                            {{ $product->title }}
+                        </h3>
 
-                    <h3 class="text-xl font-semibold leading-tight text-white">
-                        {{ $product->title }}
-                    </h3>
-
-                    <p class="text-gray-300">
-                        {{ $product->description }}
-                    </p>
-
-                </div>
+                        <p class="text-xl font-semibold text-fuchsia-400">
+                            {{ number_format((float) $product->price, 2, ',', ' ') }} ₽
+                        </p>
+                    </div>
+                </a>
             </article>
         @endforeach
     </div>

@@ -12,12 +12,14 @@ class ArtistController extends Controller
 {
     public function __construct(
         private ArtistServiceInterface $artistService
-    )
-    {}
+    ) {}
 
     public function index(Request $request): View
     {
-        $artists = $this->artistService->getPaginated($request->input('q'), 4);
+        $artists = $this->artistService->getPaginated(
+            $request->only(['q', 'id', 'sort', 'order']),
+            4,
+        );
         return view('artists.index', compact('artists'));
     }
 
@@ -25,6 +27,11 @@ class ArtistController extends Controller
     {
         $artist = $this->artistService->getBySlugAndId($slug, $id);
         return view('artists.show', compact('artist'));
+    }
+
+    public function create(): View
+    {
+        return view('artists.create');
     }
 
     public function store(StoreArtistRequest $request): RedirectResponse

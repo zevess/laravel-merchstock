@@ -18,11 +18,13 @@
                 class="group overflow-hidden rounded-2xl border border-white/10 bg-gray-900/40 p-5 shadow transition hover:-translate-y-1 hover:shadow-lg hover:shadow-fuchsia-500/10">
 
                 <div class="flex flex-col gap-3">
-                    
+
                     <h3 class="text-xl font-semibold leading-tight text-white">
                         {{ $category->name }}
                     </h3>
-
+                    <h4 class="text-xl font-semibold leading-tight text-white">
+                        id: {{ $category->id }}
+                    </h4>
                 </div>
             </article>
         @endforeach

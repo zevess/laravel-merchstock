@@ -14,7 +14,7 @@ class Product extends Model
 
     protected $fillable = [
         'artist_id', 'category_id', 'title', 'slug',
-        'description', 'price', 'stock', 'meta', 'is_active',
+        'description', 'price', 'stock', 'meta', 'is_active','image'
     ];
 
     protected function casts(): array

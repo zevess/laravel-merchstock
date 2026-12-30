@@ -23,7 +23,16 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|min:3',
+            'slug' => 'nullable',
+            'description' => 'nullable',
+            'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
+            'category_id' => 'required|integer',
+            'artist_id' => 'required|integer',
+            'price' => 'required|integer',
+            'stock' => 'required|integer',
+            'meta' => 'nullable',
+            'is_active' => 'boolean'
         ];
     }
 }

@@ -6,7 +6,9 @@ use App\Models\Artist;
 use App\Repositories\Interfaces\ArtistRepositoryInterface;
 use App\Services\Interfaces\ArtistServiceInterface;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ArtistService implements ArtistServiceInterface
@@ -49,10 +51,13 @@ class ArtistService implements ArtistServiceInterface
 
     public function create(array $data): Artist
     {
-        $slug = Str::slug($data['name']);
-        $data['slug'] = $slug;
-        $artist = $this->artistRepository->create($data);
-        return $artist;
+        $data['slug'] = Str::slug($data['name']);
+
+        if (($data['image'] ?? null) instanceof UploadedFile) {
+            $data['image'] = Storage::disk('public')->putFile('artists', $data['image']);
+        }
+
+        return $this->artistRepository->create($data);
     }
 
     public function update(int $id, array $data): ?Artist

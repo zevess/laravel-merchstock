@@ -6,7 +6,9 @@ use App\Models\Product;
 use App\Repositories\Interfaces\ProductRepositoryInterface;
 use App\Services\Interfaces\ProductServiceInterface;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductService implements ProductServiceInterface
@@ -26,8 +28,8 @@ class ProductService implements ProductServiceInterface
 
     public function getById(int $id): ?Product
     {
-        $artist = $this->productRepository->find($id);
-        return $artist;
+        $product = $this->productRepository->find($id);
+        return $product;
     }
 
     public function getByQuery(?string $query): Collection
@@ -38,9 +40,9 @@ class ProductService implements ProductServiceInterface
 
     public function getBySlugAndId(string $slug, int $id): ?Product
     {
-        $artist = $this->productRepository->findBySlugAndId($slug, $id);
+        $product = $this->productRepository->findBySlugAndId($slug, $id);
 
-        return $artist;
+        return $product;
     }
     public function getPaginated(?array $data, int $perPage, ?bool $includeTrashed = false, ?bool $includeInactive = false): LengthAwarePaginator
     {
@@ -50,32 +52,37 @@ class ProductService implements ProductServiceInterface
 
     public function create(array $data): Product
     {
-        $slug = Str::slug($data['name']);
+        $slug = Str::slug($data['title']);
         $data['slug'] = $slug;
-        $artist = $this->productRepository->create($data);
-        return $artist;
+
+        if (($data['image'] ?? null) instanceof UploadedFile) {
+            $data['image'] = Storage::disk('public')->putFile('products', $data['image']);
+        }
+
+        $product = $this->productRepository->create($data);
+        return $product;
     }
 
     public function update(int $id, array $data): ?Product
     {
-        $artist = $this->productRepository->find($id);
+        $product = $this->productRepository->find($id);
         $slug = Str::slug($data['name']);
         $data['slug'] = $slug;
-        $updatedArtist = $this->productRepository->update($artist, $data);
-        return $updatedArtist;
+        $updatedProduct = $this->productRepository->update($product, $data);
+        return $updatedProduct;
     }
     public function delete(int $id): bool
     {
-        $artist = $this->productRepository->find($id);
+        $product = $this->productRepository->find($id);
 
-        $deletedAuthor = $this->productRepository->delete($artist);
-        return $deletedAuthor;
+        $deletedProduct = $this->productRepository->delete($product);
+        return $deletedProduct;
     }
 
     public function restore(int $id): bool
     {
-        $artist = Product::withTrashed()->find($id);
-        $restoredArtist = $this->productRepository->restore($artist);
-        return $restoredArtist;
+        $product = Product::withTrashed()->find($id);
+        $restoredProduct = $this->productRepository->restore($product);
+        return $restoredProduct;
     }
 }

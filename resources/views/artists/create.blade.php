@@ -1,4 +1,4 @@
-@extends('admin.layout.app')
+@extends('layout.app')
 
 @section('title', 'Создание артиста')
 
@@ -9,7 +9,7 @@
 
         <div class="flex flex-col">
             <label class="label">Изображение</label>
-            <input type="file" name="image" accept="image/*" class="mt-1 block w-full border rounded border-white/10 bg-gray-900/40 p-2 cursor-pointer">
+            <input type="file" name="image" accept="image/*" class="mt-1 block w-full border rounded border-white/10 bg-gray-900/40 p-2 cursor-pointer" >
             @error('image') <p class="text-red-400 text-sm mt-1">{{ $message }}</p>@enderror
         </div>
 
